@@ -1,0 +1,106 @@
+A bulk enrolment plugin that allow teachers to massively enrol existing accounts to their courses,
+with an option of adding every user to a group. 
+
+This version does not have all the feature of the Moodle 2.x (no massive unenrolments, no specific capabilities and no dedicated block). 
+
+== INSTALLATION MOODLE 1.9 ==
+
+Download the Moodle 1.9 version from Moodle's old database of plugins http://moodle.org/mod/data/view.php?d=13&rid=3595 . If this link got broken in same way (due to delay of approval by Moodle HQ) consider using this link http://prope.insa-lyon.fr/~ppollet/moodle/mass_enroll_latest.zip
+
+1) Unzip into you Moodle local directory. You should get a directory course just below local.as follow
+
+<pre>
+ local/                                     
+ |-- course                                 
+ |   |-- INSTALL.txt                        
+ |   `-- admin                              
+ |       |-- PATCH.txt                      
+ |       `-- mass_enroll                    
+ |           |-- adminhook.php              
+ |           |-- lang                       
+ |           |   |-- en_utf8                
+ |           |   |   |-- help               
+ |           |   |   |   `-- mass_enroll.html
+ |           |   |   `-- mass_enroll.php     
+ |           |   `-- fr_utf8                 
+ |           |       |-- help                
+ |           |       |   `-- mass_enroll     
+ |           |       |       `-- mass_enroll.html
+ |           |       `-- mass_enroll.php         
+ |           |-- mass_enroll.php                 
+ |           `-- mass_enroll_form.php     
+</pre>
+
+
+4) copy the content of folder lang/xx_utf8 to your moodledata/lang/xx_utf8_local directory. 
+
+
+== TESTING ==
+
+Being logged in to Moodle as a teacher of some course, make a note of the course id (xxx) 
+which is the last part on the URL when viewing the course 
+
+  http://yourmoodle/course/view.php?id=xxx 
+
+In another navigator window or tab call 
+
+  http://yourmoodle/local/course/admin/mass_enroll/mass_enroll.php?id=xxx
+
+You should see the bulk enrolments page and be able to experiment with it.
+
+When (if) pleased, consider adding it to Moodle course admin menu by reading the following section. 
+
+== FINAL SETUP ==
+
+To insert the extra item 'bulk enrolments' in every course administration menu, apply the PATCH in course:admin/PATCH.txt in the file blocks/admin/block_admin.php at the end of the
+method get_content () just before the line  return $this->content; this patch will force the regular 
+course administration block to look for extra plugins in local/course/admin  and add them to the
+current list. this will allow in future to add extra items to this menu  without having to edit it
+further. 
+
+Enable the extra item mass_enroll by adding the line
+<pre>
+   $CFG->allow_mass_enroll_feature=1;
+</pre>
+at the end of section 6 of your config.php file. 
+
+To get rid of it, juste remove the line in config.php and erase the folder local/course/ademin/mass_enroll
+
+enjoy ;-)
+
+== Tips and Tricks ==
+
+=== Creating the CSV import ===
+
+Make sure your CSV file DOES NOT contains a first line with some column names ; otherwise you will
+likely get a notice in mail report that user 'username' does not exist. 
+
+This extention only read the two first columns of the CSV file, therefore there is no need to delete any extraneous column.
+
+Before importing it, have a look to it content using a simple text editor (notepad, kate ,textEdit...) to check the character encoding used (must be UTF8 if you have accentuated caracters in user or group names);  the separator can be comma, semi-column or tabulation .
+
+If the CSV file contains double quotes around strings (username, email...) they will be automatically removed during the import process.
+
+=== Setting an expiration date for enrolments ===
+
+This extension use the course default values to enrol the new users. Therefore if you want to define an expiration date to the users you are about to import, edit first the parameters of course and set the expiration date.
+
+=== Use it to populate groups in your course ===
+
+Populating groups in a Moodle course can be tedious if you have many users. You can use this extention to help you. 
+
+Export a list of users from the course (''the easiest way is to export the gradebook''). Load it into you favorite spreadsheet and insert two columns at the left side. In the first copy either the content of the idnumber column (if you use  them, likely because you Moodle is synched with some LDAp directory) or the email column (that one is mandatory in Moodle and unique) and in the second add the group names you want to assign users. Remove lines for users that you do not want to assign groups (or leave the second column blank).
+
+Remove the first line of headings, save the result as a CSV file and import it using this extension by specifying what identifier is in the first column (idnumber or email). 
+
+In the report you will get complaints that every user is already enroled, but the group assignment will be done. 
+
+You may repeat the operation if you want to assign users to several groups.
+
+== Credits ==
+
+2010-2012 Patrick Pollet (pp@patrickpollet.net)  https://twitter.com/patrickpollet
+http://moodle.org/user/profile.php?id=69061
+
+Patrick POLLET & Valery FREMAUX 
+France, 28/03/2010
