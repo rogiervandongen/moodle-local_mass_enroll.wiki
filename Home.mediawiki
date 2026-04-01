@@ -61,11 +61,11 @@ Checkout https://moodle.org/plugins/view.php?plugin=local_mass_enroll
 Being logged in to Moodle as a teacher of some course, make a note of the course id (xxx) 
 which is the last part on the URL when viewing the course 
 
-  http://yourmoodle/course/view.php?id=xxx 
+  https://yourmoodle/course/view.php?id=xxx 
 
 In another navigator window or tab call 
 
-  http://yourmoodle/local/mass_enroll/mass_enroll.php?id=xxx
+  https://yourmoodle/local/mass_enroll/massenrol.php?id=xxx
 
 You should see the bulk enrolments page with two tabs, one for bulk enrolments, one for bulk unenrolments (if you have the required capabilities) and be able to experiment with it.
 
